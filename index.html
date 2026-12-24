@@ -5512,7 +5512,7 @@ if(G.querySelector('#afQ'))return;
 G.innerHTML=`<div class="a tx" style="left:0;top:10px;font-size:34px;color:#b4b3c0">SEU ID</div><div class="a tx" style="left:0;top:64px;font-size:64px;color:#ffc107">${AFS.me}</div><button class="rbt a" data-a="afc" style="left:520px;top:56px;padding:0 30px">COPIAR</button>
   <div class="a tx" style="left:0;top:220px;font-size:34px;color:#b4b3c0">ID OU NOME DO AMIGO</div><input class="cff" id="afQ" style="left:0;top:270px;width:900px;height:90px;font-size:34px" placeholder="DIGITE AQUI" maxlength="16" autocomplete="off" spellcheck="false"><button class="rby a" data-a="afs" style="left:920px;top:270px;padding:0 40px">ENVIAR</button>`}}
 function afSend(){const q=(($('afQ')||{}).value||'').trim().replace(/[^A-Za-z0-9_ ]/g,'').slice(0,16);
-if(!q)return say('DIGITE UM ID');if(window.MPF&&MPF.online())return MPF.send(q);
+if(!q)return say('DIGITE UM ID');if(window.MPF&&MPF.online())return MPF.send(q);try{if(window.MPF&&MPF.auth&&MPF.auth())return say('NÃO FOI POSSÍVEL ONLINE · SALVO NESTE APARELHO');}catch(e){}
 /* Fallback local: permite adicionar mesmo quando o Firebase está indisponível. */
 const id=/^\d{6,10}$/.test(q)?q:String(20000000+afHash(q.toLowerCase())%70000000);
 if(id===AFS.me)return say('ESSE É VOCÊ');
@@ -10708,9 +10708,10 @@ q.onload=ok;q.onerror=bad;t=setTimeout(bad,12000);q.src=u;document.head.appendCh
 next()}))};
 (function(){
 var CFGO={apiKey:"AIzaSyB6oij-xx2WxcyC1FI4yHSPtiVwzrrfUcs",authDomain:"blox-fire-online.firebaseapp.com",databaseURL:"https://blox-fire-online-default-rtdb.firebaseio.com",projectId:"blox-fire-online",storageBucket:"blox-fire-online.firebasestorage.app",messagingSenderId:"795964975060",appId:"1:795964975060:web:6acb48c3f8408546f75841"};
-var B='https://www.gstatic.com/firebasejs/10.14.1/',started=false,wired=false;
+var B='https://www.gstatic.com/firebasejs/10.14.1/',started=false,wired=false,AUTH=0;
 function wire(db){
 if(wired)return;wired=true;
+try{AUTH=firebase.auth().currentUser?1:0;firebase.auth().onAuthStateChanged(function(u){AUTH=u?1:0;try{window.__netPaint&&window.__netPaint()}catch(e){}})}catch(e){}
 var rn=ROOM.replace(/\//g,'_');
 root=db.ref('social/zb/'+rn);evRef=db.ref('social/zbev/'+rn);me=root.child(myId);
 SVT=firebase.database.ServerValue.TIMESTAMP;
@@ -10751,16 +10752,30 @@ if(document.readyState==='complete')setTimeout(connect,800);else window.addEvent
 window.addEventListener('online',function(){if(!started)connect()});document.addEventListener('visibilitychange',function(){if(!document.hidden&&!started)connect()});
 })();
 window.MPF={
-hasCfg:function(){return!!(ST.on&&SOC)},
-online:function(){return ST.on&&!!SOC},
-soc:function(){return(ST.on&&SOC&&!window.__banned)?SOC:null},
+hasCfg:function(){return!!(ST.on&&SOC&&AUTH)},
+online:function(){return ST.on&&!!SOC&&!!AUTH},
+soc:function(){return(ST.on&&SOC&&AUTH&&!window.__banned)?SOC:null},
+auth:function(){return!!AUTH},
 ts:function(){return sNow()},
 isOn:function(id){return!!ONL[id]},
 send:function(q){
-q=String(q||'').trim();if(/^[\d ]+$/.test(q))q=q.replace(/ /g,'');var A=AX().AFS;say2('PROCURANDO...');
+q=String(q||'').trim();if(/^[\d ]+$/.test(q))q=q.replace(/ /g,'');var A=AX().AFS;
+var mid=/^\s*(?:ID)?\s*[:#]?\s*(\d{6,10})\s*$/i.exec(q);
+if(mid){var id=mid[1];
+if(id===A.me)return say2('ESSE É VOCÊ');
+if(isFriend(id))return say2('JÁ É SEU AMIGO');
+if(AX().FR.length>=105)return say2('LISTA CHEIA');
+var inn=A.inn.findIndex(function(x){return String(x.id)===id});
+if(inn>=0){var o=A.inn[inn];acceptFrom(o.id,o.n,0);return}
+say2('ENVIANDO...');
+return SOC.child('inbox/'+id+'/'+A.me).set({n:myName(),t:Date.now()}).then(function(){
+if(!A.out.some(function(x){return String(x.id)===id}))A.out.push({id:id,n:'JOGADOR '+id.slice(-4)});AX().afSave();say2('SOLICITAÇÃO ENVIADA');A.tab=1;try{AX().afPaint()}catch(e){}
+},function(e){say2(/permission|denied/i.test(String((e&&(e.code||e.message))||e))?'ERRO ONLINE':'ERRO AO ENVIAR')});
+}
+say2('PROCURANDO...');
 resolveUser(q).then(function(u){
-if(u===false)return say2('ERRO ONLINE, TENTE DE NOVO');
-if(!u)return say2('JOGADOR NÃO ENCONTRADO');
+if(u===false)return say2('DIGITE O ID DO AMIGO');
+if(!u)return say2('DIGITE O ID DO AMIGO (6 A 10 NÚMEROS)');
 if(u.id===A.me)return say2('ESSE É VOCÊ');
 if(isFriend(u.id))return say2('JÁ É SEU AMIGO');
 if(AX().FR.length>=105)return say2('LISTA CHEIA');

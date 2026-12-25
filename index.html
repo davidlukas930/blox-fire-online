@@ -7133,7 +7133,7 @@ function giveDia(n){
 /* ---- ADMIN ONLINE: banir/desbanir e verificado por ID (mesmo sistema do console admin) ---- */
 var CFGA={apiKey:"AIzaSyB6oij-xx2WxcyC1FI4yHSPtiVwzrrfUcs",authDomain:"blox-fire-online.firebaseapp.com",databaseURL:"https://blox-fire-online-default-rtdb.firebaseio.com",projectId:"blox-fire-online",storageBucket:"blox-fire-online.firebasestorage.app",messagingSenderId:"795964975060",appId:"1:795964975060:web:6acb48c3f8408546f75841"};
 var ADS='b7e41d9a30c85f26',ADH=["ee86e87194bcbd17c16b12efe9d3c5e32d8ba53355b02b6b4a514eed1bd6a815"],BSALT='ce31f2922da9b382',BHASH='7369dd399bbdea2100664502ab451bb40c3b5c54b0c2d13d094a98f7a5bd6a64';
-var VMAX=10,SWI={2:1,3:2,1:3,4:4};
+var VMAX=10,SWI={2:1,3:2,1:3,4:4,5:'STAFF'};
 var aApp=null,aAuth=null,aDb=null,aOnline=false,aOff=0,bFails=0,bUntil=0,armed={},admMemo={};
 function sha(s){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2],
 H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],b=unescape(encodeURIComponent(s)),l=b.length,i,j,w=[];
@@ -7179,7 +7179,7 @@ function pid(f){var id=g(f).value.replace(/\D/g,'');if(!/^[0-9]{6,10}$/.test(id)
 function banPw(){var p=String(g('pn-bpw').value||'').trim().toLowerCase();g('pn-bpw').value='';if(sha(GSALT+'b|'+p)!==GHB)throw'SENHA DO BAN INCORRETA';return true}
 function one(p){return p.then(function(){return 1},function(){return 0})}
 function verIds(snap){var a=[];snap.forEach(function(c){if(/^\d{4,12}$/.test(c.key)&&(c.val()===true||c.val()===1))a.push(String(c.key))});return a}
-function unverify(S,id){return Promise.all(['verified/','verTier/','verAt/','verBy/'].map(function(p){return S.child(p+id).remove()}))}
+function unverify(S,id){return Promise.all(['verified/','verTier/','verAt/','verBy/','staff/'].map(function(p){return S.child(p+id).remove()}))}
 function skinOptHtml(){
  var o=[],esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
  try{CAT.flat().forEach(function(x){if(x&&x.id!=null&&!x.fg)o.push('<option value="s|'+x.id+'">'+esc(x.n||('SKIN '+x.id))+'</option>')})}catch(e){}
@@ -7210,8 +7210,8 @@ function doVerAdd(){
  return Promise.all([S.child('verified').once('value'),S.child('verAt').once('value')]).then(function(r){
   var ids=verIds(r[0]),isNew=ids.indexOf(id)<0;
   if(isNew&&ids.length>=VMAX)throw'LIMITE DE '+VMAX+' VERIFICADOS ATINGIDO. TIRE UM ANTES';
-  return Promise.all([S.child('verified/'+id).set(true),S.child('verTier/'+id).set(t),S.child('verBy/'+id).set(1)]).then(function(){if(isNew)return S.child('verAt/'+id).set(aNow()).catch(function(){})})})
- .then(function(){return'VERIFICADO SELO '+SWI[t]+' ✔ '+id})}
+  var writes=[S.child('verified/'+id).set(true),S.child('verBy/'+id).set(1)];if(t===5){writes.push(S.child('staff/'+id).set(true),S.child('verTier/'+id).set(4))}else{writes.push(S.child('staff/'+id).remove(),S.child('verTier/'+id).set(t))}return Promise.all(writes).then(function(){if(isNew)return S.child('verAt/'+id).set(aNow()).catch(function(){})})})
+ .then(function(){return(t===5?'SELO STAFF ATIVADO ✔ ':'VERIFICADO SELO '+SWI[t]+' ✔ ')+id})}
 function doVerDel(){var id=pid('pn-vid'),S=aDb.ref('social');return unverify(S,id).then(function(){return'VERIFICADO REMOVIDO ✔ '+id})}
 function doBan(b){
  var id=pid('pn-bid'),S=aDb.ref('social');
@@ -7237,7 +7237,7 @@ function catBind(){
  gel:function(){['iceasas','icepalhaco','icecuringa'].forEach(function(i){window.__iceGive&&__iceGive(i)})},
  arm:function(){wsk(function(x){return x.w!=='fist'});window.__evoMax&&__evoMax()}};
  document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){try{F[b.getAttribute('data-u')]();save();repaint();say('pn-cst',b.textContent+' LIBERADO ✔',true)}catch(e){console.warn(e);say('pn-cst','NÃO FOI POSSÍVEL LIBERAR',false)}}});
- document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){setVer(true);__verTierSet(g('pn-me').textContent.trim(),+b.getAttribute('data-t'));repaint();say('pn-cst',b.textContent+' ATIVADO ✔',true)}})}
+ document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var t=+b.getAttribute('data-t'),id=g('pn-me').textContent.trim();setVer(true);if(t===5){aDb.ref('social/staff/'+id).set(true).then(function(){aDb.ref('social/verified/'+id).set(true);aDb.ref('social/verBy/'+id).set(1);repaint();say('pn-cst','SELO STAFF ATIVADO ✔',true)}).catch(function(){say('pn-cst','NÃO FOI POSSÍVEL ATIVAR O STAFF',false)})}else{aDb.ref('social/staff/'+id).remove();__verTierSet(id,t);repaint();say('pn-cst',b.textContent+' ATIVADO ✔',true)}}})}
 function aBind(){
  g('pn-va').onclick=function(){guard(this,'pn-vist',doVerAdd)};
  g('pn-vr').onclick=function(){guard(this,'pn-vist',doVerDel)};
@@ -7340,8 +7340,8 @@ function build(){
  +'<div class="pn-r" style="margin-top:8px"><input id="pn-diq" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="QUANTIDADE"><button type="button" class="y" id="pn-dis">ENVIAR</button></div></div>'
  +'<div class="pn-st" id="pn-dist"></div></div>'
 
- +'<div class="pn-s"><h3>DESBLOQUEAR POR TIPO</h3><div class="pn-q">'+[['per','PERSONAGENS'],['rou','SKINS'],['pun','PUNHOS'],['gel','GELO'],['arm','ARMAS NÍVEL MÁX']].map(function(a){return '<button type="button" class="p" data-u="'+a[0]+'">'+a[1]+'</button>'}).join('')+'</div><h3 style="margin-top:10px">MEUS VERIFICADOS</h3><div class="pn-q">'+[[2,1],[3,2],[1,3],[4,4]].map(function(a){return '<button type="button" class="p" data-t="'+a[0]+'">SELO '+a[1]+'</button>'}).join('')+'</div><div class="pn-st" id="pn-cst"></div></div>'
- +'<div class="pn-s"><h3>DOAR VERIFICADO POR ID</h3><div class="pn-r"><input id="pn-vid" inputmode="numeric" maxlength="10" placeholder="ID DO JOGADOR"><select id="pn-vt"><option value="2">SELO 1</option><option value="3">SELO 2</option><option value="1">SELO 3</option><option value="4">SELO 4</option></select></div><div class="pn-q"><button type="button" class="y" id="pn-va">DOAR</button><button type="button" class="p" id="pn-vr">REMOVER</button></div><div class="pn-st" id="pn-vist"></div></div>'
+ +'<div class="pn-s"><h3>DESBLOQUEAR POR TIPO</h3><div class="pn-q">'+[['per','PERSONAGENS'],['rou','SKINS'],['pun','PUNHOS'],['gel','GELO'],['arm','ARMAS NÍVEL MÁX']].map(function(a){return '<button type="button" class="p" data-u="'+a[0]+'">'+a[1]+'</button>'}).join('')+'</div><h3 style="margin-top:10px">MEUS VERIFICADOS</h3><div class="pn-q">'+[[2,1],[3,2],[1,3],[4,4],[5,'STAFF']].map(function(a){return '<button type="button" class="p" data-t="'+a[0]+'">SELO '+a[1]+'</button>'}).join('')+'</div><div class="pn-st" id="pn-cst"></div></div>'
+ +'<div class="pn-s"><h3>DOAR VERIFICADO POR ID</h3><div class="pn-r"><input id="pn-vid" inputmode="numeric" maxlength="10" placeholder="ID DO JOGADOR"><select id="pn-vt"><option value="2">SELO 1</option><option value="3">SELO 2</option><option value="1">SELO 3</option><option value="4">SELO 4</option><option value="5">SELO STAFF</option></select></div><div class="pn-q"><button type="button" class="y" id="pn-va">DOAR</button><button type="button" class="p" id="pn-vr">REMOVER</button></div><div class="pn-st" id="pn-vist"></div></div>'
  +'<div class="pn-s"><h3>DOAR SKIN POR ID</h3><div class="pn-r"><input id="pn-sid" inputmode="numeric" maxlength="10" placeholder="ID DO JOGADOR"><select id="pn-ssel">'+skinOptHtml()+'</select></div><div class="pn-q"><button type="button" class="y" id="pn-send1">ENVIAR SKIN</button><button type="button" class="p" id="pn-sendall">ENVIAR TODAS</button></div><div class="pn-st" id="pn-sist"></div></div>'
  +'<div class="pn-s"><h3>BANIR E DESBANIR</h3><div class="pn-r"><input id="pn-bid" inputmode="numeric" maxlength="10" placeholder="ID DO JOGADOR"><input id="pn-bd" type="number" min="0" placeholder="DIAS (0 = SEMPRE)"></div><div class="pn-r" style="margin-top:8px"><input id="pn-bpw" type="password" placeholder="SENHA DO BAN" style="text-transform:none"></div><div class="pn-q"><button type="button" class="y" id="pn-bb">BANIR</button><button type="button" class="p" id="pn-bu">DESBANIR</button></div><div class="pn-st" id="pn-bst"></div></div>'
  +'<div class="pn-r" style="margin-top:12px"><button type="button" class="p" id="pn-lk" style="flex:1">TRANCAR PAINEL</button></div>'

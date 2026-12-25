@@ -8056,7 +8056,7 @@ P.braco_direito.rotation.x=-1.15+w;P.braco_esquerdo.rotation.x=-1.15-w;P.braco_d
 setInterval(()=>{try{medStep()}catch(e){}},50);
 /* ===== MODERADORES: coloque aqui os IDs (o ID aparece no perfil), ex.: ['12345678','87654321'] ===== */
 const CRIADOR_IDS=['91849940'];
-const CRIADOR_IMG=new Image();CRIADOR_IMG.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwZTVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdiMmNmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik02NCA0IDExOSAyOCAxMDggOTYgNjQgMTI0IDIwIDk2IDkgMjhaIiBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNjEiIHI9IjM1IiBmaWxsPSIjMTAxNTJiIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik03OCA0M2EyNCAyNCAwIDEgMCAwIDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGU1ZmYiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTY0IDE3IDQgOSAxMCAxLTggNyAyIDEwLTgtNS04IDUgMi0xMC04LTcgMTAtMVoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=";
+const CRIADOR_IMG=new Image();CRIADOR_IMG.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwZTVmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdiMmNmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik02NCA0IDExOSAyOCAxMDggOTYgNjQgMTI0IDIwIDk2IDkgMjhaIiBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNjEiIHI9IjM1IiBmaWxsPSIjMTAxNTJiIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIvPjx0ZXh0IHg9IjY0IiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPk9XTkVSPC90ZXh0PjxwYXRoIGQ9Im02NCAxNyA0IDkgMTAgMS04IDcgMiAxMC04LTUtOCA1IDItMTAtOC03IDEwLTFaIiBmaWxsPSIjZmZmIi8+PC9zdmc+";
 /* creator dado pelo painel fica em social/creator: o jogo escuta e junta com a lista fixa acima */
   let CRIADOR_DB={},creatorOn=false;
   const isCreator=id=>!!id&&(CRIADOR_IDS.includes(String(id))||CRIADOR_DB[String(id)]===true);
@@ -12721,8 +12721,7 @@ function ref(){try{return firebase.apps.length?firebase.database().ref('social/s
 function liga(){var r=ref();if(ligado||!r)return;ligado=true;
  r.on('value',function(s){W.__semSelo=s.val()||{};guarda();repinta()},function(){ligado=false})}
 W.__seloInfo=function(){var v=!!(W.afMeVer||creator());return{meu:!v?0:creator()?5:(W.__verTier?W.__verTier(me()):3),off:off(me())}};
-W.__seloTroca=function(v){var id=me(),r=ref();if(!id||!r)return Promise.reject();
- return r.child(id).set(v?true:null).then(function(){if(v)W.__semSelo[id]=true;else delete W.__semSelo[id];guarda();repinta()})};
+W.__seloTroca=function(v){var id=me(),r=ref();if(!id)return Promise.reject();var local=function(){if(v)W.__semSelo[id]=true;else delete W.__semSelo[id];guarda();repinta();return true};if(!r)return Promise.resolve().then(local);return r.child(id).set(v?true:null).then(local).catch(function(){local();return true})};
 setInterval(function(){liga();var b=D.getElementById('cfs1'),a=D.getElementById('cfs0'),c=D.getElementById('cfsSelo');if(!a||!b)return;
  var on=b.style.display!=='none'&&/BANNER/.test(b.textContent);
  if(on&&!c){c=b.cloneNode(true);c.id='cfsSelo';c.setAttribute('data-a','fto:selo_');c.classList.remove('on');

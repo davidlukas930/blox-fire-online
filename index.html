@@ -8023,19 +8023,19 @@ const G=new T.BufferGeometry();[['position',P],['normal',N],['color',C]].forEach
 const M=new T.Mesh(G,new T.MeshLambertMaterial({vertexColors:true}));M.matrixAutoUpdate=false;refG.add(M);
 /* CS Mediterrâneo: praça central, casas claras, janelas azuis e torre do relógio. */
 try{
-  S.children.forEach(o=>{o.visible=false});
+  csG.children.forEach(o=>{o.visible=false});
   CSCOL.length=0;
   const plazaT=TX(cv(32,32,(g,w,h)=>{g.fillStyle='#dfe1d8';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.strokeStyle=y%16?'rgba(120,130,125,.22)':'rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(0,y+.5);g.lineTo(w,y+.5);g.stroke()}for(let x=0;x<w;x+=8){g.strokeStyle='rgba(120,130,125,.16)';g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,h);g.stroke()}for(let i=0;i<35;i++){g.fillStyle='rgba(80,90,85,.10)';g.fillRect((Math.random()*w)|0,(Math.random()*h)|0,1,1)}}));
   const stuccoT=TX(cv(32,32,(g,w,h)=>{g.fillStyle='#f3e4c5';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){g.fillStyle=i%3?'rgba(255,255,255,.16)':'rgba(120,80,45,.09)';g.fillRect((Math.random()*w)|0,(Math.random()*h)|0,2,1)}}));
   const roofT=TX(cv(32,32,(g,w,h)=>{g.fillStyle='#bd5034';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=6){g.fillStyle=y%12?'#d2633e':'#8f3426';g.fillRect(0,y,w,2);g.strokeStyle='rgba(92,35,24,.45)';g.beginPath();g.moveTo(0,y+5);g.lineTo(w,y+5);g.stroke()}}));
   const blueT=TX(cv(16,16,(g,w,h)=>{g.fillStyle='#0e526d';g.fillRect(0,0,w,h);for(let x=1;x<w;x+=5){g.fillStyle=x%10?'#176e88':'#0a4059';g.fillRect(x,0,2,h)}g.fillStyle='rgba(255,255,255,.22)';g.fillRect(0,1,w,1)}));
   const plM=LM(0xffffff,{map:plazaT}),stM=LM(0xffffff,{map:stuccoT}),rfM=LM(0xffffff,{map:roofT}),blM=LM(0xffffff,{map:blueT});
-  const cityFl=new T.Mesh(new T.PlaneGeometry(H*2,H*2),plM);cityFl.rotation.x=-Math.PI/2;cityFl.receiveShadow=true;cityFl.visible=true;S.add(cityFl);
-  const line=(x,z,w,d)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color:0xeee8d4,transparent:true,opacity:.75,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.025,z);S.add(m)};
+  const cityFl=new T.Mesh(new T.PlaneGeometry(H*2,H*2),plM);cityFl.rotation.x=-Math.PI/2;cityFl.receiveShadow=true;cityFl.visible=true;csG.add(cityFl);
+  const line=(x,z,w,d)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color:0xeee8d4,transparent:true,opacity:.75,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.025,z);csG.add(m)};
   for(let i=-2;i<=2;i++){line(i*6,0,.18,44);line(0,i*6,44,.18)}
   const window=(x,y,z,w=.8,h=1.2,ry=0)=>{const m=bx(w,.06,h,blM,x,y,z);m.rotation.y=ry;return m};
   const shutter=(x,y,z,w=.34,h=1.32,ry=0)=>{const m=bx(w,.055,h,blM,x,y,z);m.rotation.y=ry;return m};
-  const flowers=(x,y,z,ry=0)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;S.add(g);bx(1.15,.18,.34,LM(0xaaa69a),0,0,0,g);for(let i=0;i<5;i++){const c=[0xe94d73,0xf3bd4a,0xc84c8e,0xffe7a0,0xd95d54][i];const f=bx(.13,.18,.13,LM(c),-.42+i*.21,.2,0,g);f.rotation.z=(i-2)*.12}return g};
+  const flowers=(x,y,z,ry=0)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;csG.add(g);bx(1.15,.18,.34,LM(0xaaa69a),0,0,0,g);for(let i=0;i<5;i++){const c=[0xe94d73,0xf3bd4a,0xc84c8e,0xffe7a0,0xd95d54][i];const f=bx(.13,.18,.13,LM(c),-.42+i*.21,.2,0,g);f.rotation.z=(i-2)*.12}return g};
   const door=(x,y,z,ry=0)=>{const m=bx(1.15,.08,2.05,LM(0x4d8b91),x,y,z);m.rotation.y=ry;return m};
   const house=(x,z,w,d,h,c)=>{
     bx(w,h,d,stM,x,h/2,z);cb(x,z,w,d,h);
@@ -8049,22 +8049,22 @@ try{
     return true;
   };
   const planter=(x,z,w=3)=>{bx(w,.55,.9,LM(0xaaa69a),x,.28,z);for(let i=0;i<5;i++){const leaf=bx(.35,.65,.35,LM(i%2?0x2f9b69:0x48b978),x-w*.35+i*w*.18,.82,z);leaf.rotation.z=(i-2)*.22}cb(x,z,w,.9,.55)};
-  const palm=(x,z)=>{const tr=new T.Mesh(new T.CylinderGeometry(.22,.34,4.4,8),LM(0x8d5b32));tr.position.set(x,2.2,z);S.add(tr);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,lf=bx(2.4,.12,.38,LM(0x2f9d62),x+Math.cos(a)*.85,4.25,z+Math.sin(a)*.85);lf.rotation.y=a;lf.rotation.z=.24*Math.cos(a)}cb(x,z,.7,.7,4.4)};
+  const palm=(x,z)=>{const tr=new T.Mesh(new T.CylinderGeometry(.22,.34,4.4,8),LM(0x8d5b32));tr.position.set(x,2.2,z);csG.add(tr);for(let i=0;i<7;i++){const a=i*Math.PI*2/7,lf=bx(2.4,.12,.38,LM(0x2f9d62),x+Math.cos(a)*.85,4.25,z+Math.sin(a)*.85);lf.rotation.y=a;lf.rotation.z=.24*Math.cos(a)}cb(x,z,.7,.7,4.4)};
   /* casas coloridas ao redor da praça, com venezianas e floreiras da referência */
   house(-12,-10,8,7,4,0x7bc0c8);house(12,-10,8,7,4,0xe8a15c);house(-12,10,8,7,4,0xe88975);house(12,10,8,7,4,0xf0d28a);
   house(-19,0,5,8,3.4,0x7bc0c8);house(19,0,5,8,3.4,0xe8a15c);
   /* torre do relógio no centro */
   bx(6.2,9,6.2,stM,0,4.5,0);cb(0,0,6.2,6.2,9);bx(1.7,2.7,.08,blM,0,1.65,-3.14);bx(1.7,2.7,.08,blM,0,1.65,3.14);
-  const clockFace=(z,ry)=>{const c=cv(128,128,(g,w,h)=>{g.fillStyle='#fff8dc';g.beginPath();g.arc(w/2,h/2,52,0,Math.PI*2);g.fill();g.strokeStyle='#6e5b47';g.lineWidth=7;g.stroke();g.strokeStyle='#263b43';g.lineWidth=5;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2-18,h/2-18);g.moveTo(w/2,h/2);g.lineTo(w/2+26,h/2+8);g.stroke()});const m=new T.Mesh(new T.PlaneGeometry(2.5,2.5),new T.MeshBasicMaterial({map:TX(c),transparent:true}));m.position.set(0,5.1,z);m.rotation.y=ry;S.add(m)};
+  const clockFace=(z,ry)=>{const c=cv(128,128,(g,w,h)=>{g.fillStyle='#fff8dc';g.beginPath();g.arc(w/2,h/2,52,0,Math.PI*2);g.fill();g.strokeStyle='#6e5b47';g.lineWidth=7;g.stroke();g.strokeStyle='#263b43';g.lineWidth=5;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2-18,h/2-18);g.moveTo(w/2,h/2);g.lineTo(w/2+26,h/2+8);g.stroke()});const m=new T.Mesh(new T.PlaneGeometry(2.5,2.5),new T.MeshBasicMaterial({map:TX(c),transparent:true}));m.position.set(0,5.1,z);m.rotation.y=ry;csG.add(m)};
   clockFace(-2.94,0);clockFace(2.94,Math.PI);
   const towerRoof=bx(6.8,.5,6.8,rfM,0,9.25,0);towerRoof.rotation.y=Math.PI/4;
-  const ring=new T.Mesh(new T.RingGeometry(9.2,9.55,48),LM(0x8fbfc1,{transparent:true,opacity:.65}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;S.add(ring);
+  const ring=new T.Mesh(new T.RingGeometry(9.2,9.55,48),LM(0x8fbfc1,{transparent:true,opacity:.65}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;csG.add(ring);
   planter(-6,0,3.5);planter(6,0,3.5);planter(0,-7,4);planter(0,7,4);
   palm(-8,-4);palm(8,-4);palm(-8,4);palm(8,4);palm(-18,-8);palm(18,8);
   /* faixas azuis translúcidas demarcam as áreas de compra/plantação */
-  const blueLine=(x,z,w,d)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color:0x1595ee,transparent:true,opacity:.20,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}));m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);S.add(m)};
+  const blueLine=(x,z,w,d)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color:0x1595ee,transparent:true,opacity:.20,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}));m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);csG.add(m)};
   blueLine(0,12.7,20,.16);blueLine(0,-12.7,20,.16);blueLine(-10,0,.16,24);blueLine(10,0,.16,24);
-  const fountain=new T.Mesh(new T.CylinderGeometry(2.4,2.7,.45,24),LM(0x8aa5a7));fountain.position.set(0,.23,-7);S.add(fountain);const water=new T.Mesh(new T.CylinderGeometry(1.9,1.9,.06,24),LM(0x58b9df));water.position.set(0,.48,-7);S.add(water);
+  const fountain=new T.Mesh(new T.CylinderGeometry(2.4,2.7,.45,24),LM(0x8aa5a7));fountain.position.set(0,.23,-7);csG.add(fountain);const water=new T.Mesh(new T.CylinderGeometry(1.9,1.9,.06,24),LM(0x58b9df));water.position.set(0,.48,-7);csG.add(water);
   const sky=new T.Color(0x78c9ed);scene.background=sky;if(!window.__photo)scene.fog=new T.Fog(0x78c9ed,45,120);
 }catch(e){console.error('mapa cs mediterrâneo',e)}
 try{if(window.__BNT){const bm=new T.MeshBasicMaterial({map:window.__BNT,side:T.DoubleSide}),bm2=new T.MeshBasicMaterial({map:window.__BNT2||window.__BNT,side:T.DoubleSide}),bg=new T.PlaneGeometry(3.9,3.45),PS=[-18,-14,-10,-6,-2,2,6,10,14,18];

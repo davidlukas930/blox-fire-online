@@ -6912,7 +6912,9 @@ if(MAP==='br'){let q=window.__sq;if(TEAM&&TEAM.lead){q=window.__sq={lead:true,L:
 if((TEAM&&!TEAM.lead)||(q&&!q.lead)){say('AGUARDE O LÍDER INICIAR');return true}
 if(q&&q.L.length){const e=8+(Math.random()*7|0);window.__est=e;q.L.forEach(x=>{if(!x.bot&&window.MPF)MPF.tmsg(x.id,{k:'sqgo',t2:q.L.length,e,rk:!!window.NLRK})});window.NLROOM=null;paint();document.getElementById('start').click();return true}
 if(!TEAM)return false}
-if(!TEAM)return false;
+if(!TEAM){
+if(MAP==='arena'||MAP==='ref'||MAP==='cs'||MAP==='treino'){window.NLROOM=null;window.NETM_PENDING=null;window.NLPARTY=null;try{document.getElementById('start').click()}catch(e){say('NÃO FOI POSSÍVEL INICIAR A PARTIDA')}return true}
+return false}
 if(TEAMX.length&&MAP!=='treino'){say('SQUAD DE 4: SÓ NO BATTLE ROYALE E TREINAMENTO');return true}
 if(MAP!=='arena'&&MAP!=='ref'&&MAP!=='cs'&&MAP!=='treino'){say('EQUIPE: SÓ NOS MODOS GLADIADORES, CS, TREINAMENTO E BR');return true}
 if(TEAM.lead){

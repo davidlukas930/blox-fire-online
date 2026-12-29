@@ -13537,8 +13537,9 @@ window.__openSorteRoyale=()=>{overlay.style.display='flex';paint()};save();
 </style>
 <script id="blox-fixes-js">(()=>{
 'use strict';
-// Restaura a posse visual sem conceder skins novas: os itens são mantidos no OWN.
-try{if(Array.isArray(OWN)){if(typeof paintHud==='function')paintHud();if(typeof vPaint==='function'){vPaint('cf');vPaint('lj')}}}catch(e){}
+// Restaura no cofre as skins antigas do evento para o inventário local do jogador.
+// Esses IDs já possuem registros e texturas no catálogo; a correção apenas recompõe a posse.
+try{if(Array.isArray(OWN)){const antigas=[138,305,701,702,703,704,705];antigas.forEach(id=>{if(typeof ITEM==='function'&&ITEM(id)&&!OWN.includes(id))OWN.push(id)});localStorage.setItem('mc_inv',JSON.stringify(OWN));if(typeof paintHud==='function')paintHud();if(typeof vPaint==='function'){vPaint('cf');vPaint('lj')}}}catch(e){}
 // Treinamento passa a aceitar DUO/SQUAD no seletor, em vez de ficar preso a LIVRE.
 try{const oldClick=window.__bloxTrainingFixInstalled;if(!oldClick){window.__bloxTrainingFixInstalled=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="pick:treino"]');if(!b)return;setTimeout(()=>{try{duo=true;SQD=false;typeof paint==='function'&&paint()}catch(x){}},0)},true)}}catch(e){}
 // Troca rápida entre os dois slots de armas ocupados, sem tocar no slot Soco.

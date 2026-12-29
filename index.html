@@ -7547,6 +7547,8 @@ setInterval(function(){try{if([702,703,705].every(function(i){return OWN.indexOf
 // Restaura as skins antigas de Attack on Titan no inventário do jogador dentro do escopo correto.
 const __aotSkins=[201,202,203,204,301,302,303,304];
 __aotSkins.forEach(id=>{if(ITEM(id)&&!OWN.includes(id))OWN.push(id)});
+const __restoredTrajes=[1,2,3,4];
+__restoredTrajes.forEach(id=>{if(ITEM(id)&&!OWN.includes(id))OWN.push(id)});
 try{OWN=[...new Set(OWN)];localStorage.setItem('mc_inv',JSON.stringify(OWN))}catch(e){}
 try{if(typeof vPaint==='function')setTimeout(()=>vPaint('cf'),0)}catch(e){}
 // Inventário AOT persistente no Firebase + catálogo HTML local.

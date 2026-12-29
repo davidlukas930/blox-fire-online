@@ -4765,7 +4765,20 @@ window.__M14IMG='data:image/webp;base64,UklGRqxPAQBXRUJQVlA4WAoAAAAQAAAANAIA9QAA
 const evrMk=(k,id,n)=>{const KEY='mc_sr_'+k,L=[{k:k+'1',t:'w',id:id,n:n,p:3,r:4},{k:k+'300',t:'g',a:300,p:5,n:'300 OURO',r:3},{k:k+'200',t:'g',a:200,p:12,n:'200 OURO',r:3},{k:k+'100',t:'g',a:100,p:25,n:'100 OURO',r:3},{k:k+'50',t:'g',a:50,p:30,n:'50 OURO',r:2},{k:k+'20',t:'g',a:20,p:25,n:'20 OURO',r:1}];return{L:L,ler:function(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}return{um:Math.max(0,o.um|0),dez:Math.max(0,o.dez|0)}},salvar:function(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}}};
 const EVR={m4r:evrMk('m4r','evo_m4a1','M4A1 EVO DRAGÃO FLAMEJANTE'),akr:evrMk('akr','evo_ak','AK EVO CHAMA DO DRAGÃO'),fmr:evrMk('fmr','evo_famas','FAMAS EVO SORRISO MACABRO')};
 EVR.evo=evrMk('evo','','');EVR.evo.L.splice(0,EVR.evo.L.length,{k:'evo0',t:'w',id:'evo_m4a1',n:'M4A1 EVO DRAGÃO FLAMEJANTE',p:3,r:4},{k:'evo1',t:'w',id:'evo_ak',n:'AK EVO CHAMA DO DRAGÃO',p:3,r:4},{k:'evo2',t:'w',id:'evo_famas',n:'FAMAS EVO SORRISO MACABRO',p:3,r:4},{k:'evo3',t:'w',id:'m1014esm',n:'M1014 DRAGÃO ESMERALDA',p:3,r:4},{k:'evog300',t:'g',a:300,p:5,n:'300 OURO',r:3},{k:'evog200',t:'g',a:200,p:10,n:'200 OURO',r:3},{k:'evog100',t:'g',a:100,p:18,n:'100 OURO',r:3},{k:'evog50',t:'g',a:50,p:30,n:'50 OURO',r:2},{k:'evog20',t:'g',a:20,p:25,n:'20 OURO',r:1});
-const SR_TABS=[{k:'c',n:'CAPA DA NOITE'},{k:'evo',n:'ARMAS EVO'},{k:'w',n:'DELÍRIO ROYALE'}];
+const SR_TABS=[{k:'evo',n:'ARMAS EVO'},{k:'w',n:'DELÍRIO ROYALE'},{k:'nar',n:'SKINS NARUTO'},{k:'cam',n:'CAMISAS TIME'},{k:'bar',n:'BARBINHA ÓCULOS'},{k:'pir',n:'BANDEIRA PIRATA'},{k:'lam',n:'ENTRADA CHEGADA DA LÂMINA'}];
+/* EVENTOS ADICIONAIS: categorias reunidas na Sorte Royale */
+const SR_PRNAR=[
+{k:'naruto',t:'a',id:'sr_naruto',p:3,n:'NARUTO',r:5},{k:'sasuke',t:'a',id:'sr_sasuke',p:3,n:'SASUKE',r:5},{k:'sakura',t:'a',id:'sr_sakura',p:3,n:'SAKURA',r:5},{k:'kakashi',t:'a',id:'sr_kakashi',p:3,n:'KAKASHI',r:5},
+{k:'narg150',t:'g',a:150,p:15,n:'150 OURO',r:3},{k:'narg50',t:'g',a:50,p:25,n:'50 OURO',r:2},{k:'nard25',t:'d',a:25,p:20,n:'25 DIAMANTES',r:2},{k:'nard10',t:'d',a:10,p:28,n:'10 DIAMANTES',r:1}];
+const SR_PRCAM=[
+{k:'camisa_palmeiras',t:'a',id:'sr_camisa_palmeiras',p:4,n:'PALMEIRAS',r:5},{k:'camisa_flamengo',t:'a',id:'sr_camisa_flamengo',p:4,n:'FLAMENGO',r:5},{k:'camisa_argentina',t:'a',id:'sr_camisa_argentina',p:4,n:'ARGENTINA',r:5},{k:'camisa_selecao',t:'a',id:'sr_camisa_selecao',p:4,n:'SELEÇÃO',r:5},
+{k:'camg150',t:'g',a:150,p:15,n:'150 OURO',r:3},{k:'camg50',t:'g',a:50,p:25,n:'50 OURO',r:2},{k:'camd10',t:'d',a:10,p:44,n:'10 DIAMANTES',r:1}];
+const SR_PRBAR=[
+{k:'barba_classica',t:'a',id:'sr_barba_classica',p:4,n:'BARBINHA',r:5},{k:'oculos_escuros',t:'a',id:'sr_oculos_escuros',p:4,n:'ÓCULOS ESCUROS',r:5},{k:'barba_oculos',t:'a',id:'sr_barba_oculos',p:4,n:'BARBINHA + ÓCULOS',r:5},{k:'barba_dourada',t:'a',id:'sr_barba_dourada',p:4,n:'BARBINHA DOURADA',r:5},
+{k:'barg150',t:'g',a:150,p:15,n:'150 OURO',r:3},{k:'barg50',t:'g',a:50,p:25,n:'50 OURO',r:2},{k:'bard10',t:'d',a:10,p:44,n:'10 DIAMANTES',r:1}];
+const SR_PRPIR=[
+{k:'bandeira_pirata',t:'b',id:'sr_bandeira_pirata',p:4,n:'BANDEIRA PIRATA',r:5},{k:'jolly_roger',t:'b',id:'sr_jolly_roger',p:4,n:'JOLLY ROGER',r:5},{k:'estandarte_pirata',t:'b',id:'sr_estandarte_pirata',p:4,n:'ESTANDARTE PIRATA',r:5},{k:'tesouro_pirata',t:'b',id:'sr_tesouro_pirata',p:4,n:'TESOURO PIRATA',r:5},
+{k:'pirg150',t:'g',a:150,p:15,n:'150 OURO',r:3},{k:'pirg50',t:'g',a:50,p:25,n:'50 OURO',r:2},{k:'pird10',t:'d',a:10,p:44,n:'10 DIAMANTES',r:1}];
 const SR_PR=[
 {k:'sg50',t:'g',a:50,p:19,n:'50 OURO',r:1},{k:'sg100',t:'g',a:100,p:37,n:'100 OURO',r:2},{k:'sg200',t:'g',a:200,p:38,n:'200 OURO',r:3}];
 const SR_PRD=[
@@ -4813,7 +4826,7 @@ const SR_PRX=[{k:'xk1',t:'w',id:'xm8cristal',n:'XM8 DRAGÃO DE CRISTAL',p:3,r:4}
 const SR_PRE=[{k:'erumpby',t:'w',id:'umpbooyah',n:'UMP EVOLUTIVA',r:4},{k:'erfistbr',t:'w',id:'fistbrasa',n:'PUNHOS DE FOGO AZUL 3D',r:4},{k:'erg1',t:'g',a:100,n:'100 OURO',r:2},{k:'erd1',t:'d',a:20,n:'20 DIAMANTES',r:2},{k:'erg2',t:'g',a:200,n:'200 OURO',r:3},{k:'erd2',t:'d',a:30,n:'30 DIAMANTES',r:3},{k:'erg3',t:'g',a:300,n:'300 OURO',r:3},{k:'erd3',t:'d',a:50,n:'50 DIAMANTES',r:4},{k:'erg4',t:'g',a:500,n:'500 OURO',r:4},{k:'erd4',t:'d',a:80,n:'80 DIAMANTES',r:4}];
 SR_PRE.forEach(o=>{if(o.t==='s'){const it=ITEM(o.id);o.n=it.n.toUpperCase();o.r=it.r}else if(o.t==='w'||o.t==='g'||o.t==='d'){}else{const em=window.EMO&&EMO.list.find(x=>x.id===o.id);o.n='EMOTE '+(em?em.n:o.id.toUpperCase());o.r=em?em.r:4}});
 let SR_SEL='',SRB=false,SR_TAB='c',SR_RUN=false;
-const srBase=()=>EVR[SR_TAB]?EVR[SR_TAB].L:SR_TAB==='ent'?SR_PRENT:SR_TAB==='d'?SR_PRD:SR_TAB==='s'?SR_PR:SR_TAB==='t'?SR_PRT:SR_TAB==='o'?SR_PRO:SR_TAB==='c'?SR_PRC:SR_TAB==='n'?SR_PRN:SR_TAB==='w'?SR_PRW:SR_TAB==='l'?SR_PRL:SR_TAB==='v'?SR_PRV:SR_TAB==='r'?SR_PRR:SR_TAB==='b'?SR_PRB:SR_TAB==='aot'?SR_PRA:SR_TAB==='x'?SR_PRX:SR_TAB==='esm'?SR_PRM:SR_TAB==='tap'?SR_PRTP:SR_TAB==='lam'?SR_PRLM:[];
+const srBase=()=>EVR[SR_TAB]?EVR[SR_TAB].L:SR_TAB==='ent'?SR_PRENT:SR_TAB==='d'?SR_PRD:SR_TAB==='s'?SR_PR:SR_TAB==='t'?SR_PRT:SR_TAB==='o'?SR_PRO:SR_TAB==='c'?SR_PRC:SR_TAB==='n'?SR_PRN:SR_TAB==='w'?SR_PRW:SR_TAB==='nar'?SR_PRNAR:SR_TAB==='cam'?SR_PRCAM:SR_TAB==='bar'?SR_PRBAR:SR_TAB==='pir'?SR_PRPIR:SR_TAB==='l'?SR_PRL:SR_TAB==='v'?SR_PRV:SR_TAB==='r'?SR_PRR:SR_TAB==='b'?SR_PRB:SR_TAB==='aot'?SR_PRA:SR_TAB==='x'?SR_PRX:SR_TAB==='esm'?SR_PRM:SR_TAB==='tap'?SR_PRTP:SR_TAB==='lam'?SR_PRLM:[];
 const srList=()=>{const L=srBase(),m=bnMult();if(m<2||!L.length||SR_TAB==='t'||srDupG(SR_TAB))return L;const bs=L.filter(o=>o.r===4);if(!bs.length)return L;
 const sb=bs.reduce((a,o)=>a+o.p,0),nb=Math.min(sb*m,90),k=nb/sb,f=(100-nb)/(100-sb);
 return L.map(o=>Object.assign({},o,{p0:o.p,bx:o.r===4,p:o.r===4?o.p*k:o.p*f}))};

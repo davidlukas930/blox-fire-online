@@ -7553,6 +7553,11 @@ tm=(H[id]||[]).map(function(h){return setTimeout(function(){if(EMO.cur!==id||OWN
 return ok};
 /* libera o 3 em 1 para quem tem os tres personagens */
 setInterval(function(){try{if([702,703,705].every(function(i){return OWN.indexOf(i)>=0}))window.__giveEmote('htres')}catch(e){}},3000)})();
+// Restaura as skins antigas de Attack on Titan no inventário do jogador dentro do escopo correto.
+const __aotSkins=[201,202,203,204,301,302,303,304];
+__aotSkins.forEach(id=>{if(ITEM(id)&&!OWN.includes(id))OWN.push(id)});
+try{OWN=[...new Set(OWN)];localStorage.setItem('mc_inv',JSON.stringify(OWN))}catch(e){}
+try{if(typeof vPaint==='function')setTimeout(()=>vPaint('cf'),0)}catch(e){}
 })();</script><script data-mf data-ac="17">(function(){
 (function(){const ce=console.error;console.error=function(){try{const m=[].join.call(arguments,' ');if(/WebGLProgram|Shader Error|VALIDATE_STATUS/i.test(m)&&typeof GFX!=='undefined'&&(GFX.lvl!=='suave'&&GFX.lvl!=='minimo')&&!window.__gfxFall){window.__gfxFall=1;applyGfx('suave')}}catch(e){}return ce.apply(this,arguments)}})();
 const TR={on:false},DG={'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','001','001','001'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111']};
